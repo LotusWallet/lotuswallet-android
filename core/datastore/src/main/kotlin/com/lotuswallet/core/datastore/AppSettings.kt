@@ -10,8 +10,14 @@ data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     // 默认关闭：壁纸取色会替换品牌青，导致全应用观感不可控（需要个性化时手动打开）
     val dynamicColor: Boolean = false,
-    /** 语言标签；null 表示跟随系统。 */
-    val language: String? = null,
+    /**
+     * 界面语言标签。默认英文。
+     *
+     * 用字符串哨兵 `"system"` 表示「跟随系统」，而不是 null：
+     * null 会让「从未设置过」与「用户主动选了跟随系统」无法区分，
+     * 一旦默认值从 null 改成 "en"，老用户的显式选择就会被误读成「从未设置」。
+     */
+    val language: String = "en",
     /** 计价法币。 */
     val fiatCurrency: String = "CNY",
     /** 是否在列表中隐藏金额（公共场所防偷窥）。 */

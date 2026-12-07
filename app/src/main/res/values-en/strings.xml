@@ -256,6 +256,20 @@
     <string name="vault_field_text">Text</string>
     <string name="vault_field_type">Field type</string>
     <string name="vault_field_totp_secret">Two-factor secret</string>
+    <string name="vault_tpl_seed_key">Seed phrase / private key</string>
+    <string name="vault_tpl_id_number">ID number</string>
+    <string name="vault_tpl_full_name">Full name</string>
+    <string name="vault_tpl_valid_until">Expiry date</string>
+    <string name="vault_tpl_issuer">Issuing authority</string>
+    <string name="vault_tpl_card_number">Card number</string>
+    <string name="vault_tpl_cvv">Security code (CVV)</string>
+    <string name="vault_tpl_cardholder">Cardholder</string>
+    <string name="vault_tpl_bank">Issuing bank</string>
+    <string name="vault_tpl_pin">Withdrawal PIN</string>
+    <string name="vault_tpl_username">Username</string>
+    <string name="vault_tpl_linked_email">Linked email</string>
+    <string name="vault_tpl_linked_phone">Linked phone</string>
+    <string name="vault_tpl_backup_codes">Backup codes</string>
     <string name="vault_saved">Saved</string>
     <string name="vault_title_required">Please fill in a title</string>
 
@@ -327,6 +341,7 @@
     <string name="settings_autolock">Auto lock</string>
     <string name="settings_autolock_immediately">Lock immediately</string>
     <string name="settings_autolock_minutes">Lock after %1$d minutes idle</string>
+    <string name="settings_autolock_minutes_short">%1$d min</string>
     <string name="settings_biometric">Biometric unlock</string>
     <string name="settings_biometric_desc">Unlock with fingerprint or face; the key is held by the secure element</string>
     <string name="settings_biometric_enabled">Biometric unlock enabled</string>

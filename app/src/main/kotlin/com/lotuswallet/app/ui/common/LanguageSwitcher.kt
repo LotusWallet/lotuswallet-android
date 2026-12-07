@@ -57,8 +57,8 @@ fun LanguageSwitcher(viewModel: LanguageViewModel = hiltViewModel()) {
             )
             Text(
                 text = when (current) {
-                    "zh-CN" -> "简体中文"
-                    "en" -> "English"
+                    SettingsRepository.LANGUAGE_ZH -> "简体中文"
+                    SettingsRepository.LANGUAGE_EN -> "English"
                     else -> stringResource(R.string.settings_language_system)
                 },
                 style = MaterialTheme.typography.labelLarge,
@@ -69,32 +69,32 @@ fun LanguageSwitcher(viewModel: LanguageViewModel = hiltViewModel()) {
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.settings_language_system)) },
-                leadingIcon = if (current == null) {
+                leadingIcon = if (current == SettingsRepository.LANGUAGE_SYSTEM) {
                     { Icon(Icons.Outlined.Check, contentDescription = null) }
                 } else null,
                 onClick = {
                     expanded = false
-                    viewModel.select(null)
+                    viewModel.select(SettingsRepository.LANGUAGE_SYSTEM)
                 },
             )
             DropdownMenuItem(
                 text = { Text("简体中文") },
-                leadingIcon = if (current == "zh-CN") {
+                leadingIcon = if (current == SettingsRepository.LANGUAGE_ZH) {
                     { Icon(Icons.Outlined.Check, contentDescription = null) }
                 } else null,
                 onClick = {
                     expanded = false
-                    viewModel.select("zh-CN")
+                    viewModel.select(SettingsRepository.LANGUAGE_ZH)
                 },
             )
             DropdownMenuItem(
                 text = { Text("English") },
-                leadingIcon = if (current == "en") {
+                leadingIcon = if (current == SettingsRepository.LANGUAGE_EN) {
                     { Icon(Icons.Outlined.Check, contentDescription = null) }
                 } else null,
                 onClick = {
                     expanded = false
-                    viewModel.select("en")
+                    viewModel.select(SettingsRepository.LANGUAGE_EN)
                 },
             )
         }
@@ -108,10 +108,10 @@ class LanguageViewModel @Inject constructor(
 
     val language = settings.settings
         .map { it.language }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+        .stateIn(viewModelScope, SharingStarted.Eagerly, SettingsRepository.LANGUAGE_EN)
 
-    /** null = 跟随系统。 */
-    fun select(tag: String?) {
+    /** [SettingsRepository.LANGUAGE_SYSTEM] = 跟随系统。 */
+    fun select(tag: String) {
         viewModelScope.launch { settings.setLanguage(tag) }
     }
 }

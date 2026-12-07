@@ -19,6 +19,7 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -150,6 +151,12 @@ fun MineScreen(
                         icon = Icons.Outlined.Shield,
                         onClick = onOpenSettings,
                     )
+                    SettingRow(
+                        title = stringResource(R.string.settings_language),
+                        subtitle = languageLabel(state.appSettings.language),
+                        icon = Icons.Outlined.Translate,
+                        onClick = onOpenSettings,
+                    )
                 }
 
                 // ---------------------------------------------------- 安全
@@ -223,6 +230,16 @@ private fun StatCell(value: String, label: String) {
         )
     }
 }
+
+/** 具体语言永远显示自己的名字 —— 用户看不懂当前界面语言时也能认出来。 */
+@Composable
+private fun languageLabel(tag: String): String = stringResource(
+    when (tag) {
+        "zh-CN" -> R.string.settings_language_zh
+        "system" -> R.string.settings_language_system
+        else -> R.string.settings_language_en
+    },
+)
 
 @Composable
 private fun themeLabel(settings: AppSettings): String = stringResource(

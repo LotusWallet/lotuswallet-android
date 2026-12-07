@@ -58,13 +58,14 @@ class LotusWalletApp : Application() {
      * 这里宁可阻塞主线程几毫秒读一个小 Preferences 文件，也不接受首帧语言跳动。
      * 加超时兜底：万一 DataStore 异常，宁可回到系统语言也不能卡死启动。
      */
-    private fun readLanguageBlocking(): String? = runBlocking {
+    private fun readLanguageBlocking(): String = runBlocking {
         withTimeoutOrNull(timeMillis = 500L) { settings.current().language }
+            ?: SettingsRepository.LANGUAGE_EN
     }
 
-    /** null = 跟随系统（清空覆盖值）；"zh-CN" / "en" = 显式语言。 */
-    private fun applyLanguage(tag: String?) {
-        val locales = if (tag.isNullOrBlank()) {
+    /** "system" = 跟随系统（清空覆盖值）；"zh-CN" / "en" = 显式语言。 */
+    private fun applyLanguage(tag: String) {
+        val locales = if (tag == SettingsRepository.LANGUAGE_SYSTEM || tag.isBlank()) {
             LocaleListCompat.getEmptyLocaleList()
         } else {
             LocaleListCompat.forLanguageTags(tag)

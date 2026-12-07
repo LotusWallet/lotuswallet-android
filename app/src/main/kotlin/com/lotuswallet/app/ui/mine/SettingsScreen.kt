@@ -74,13 +74,13 @@ class SettingsViewModel @Inject constructor(
     fun setFiat(code: String) = update { settings.setFiatCurrency(code) }
 
     /**
-     * 设置应用语言。null 表示跟随系统。
+     * 设置应用语言。[SettingsRepository.LANGUAGE_SYSTEM] 表示跟随系统。
      *
      * 写入 DataStore 后，[com.lotuswallet.app.LotusWalletApp] 的监听会把它交给
      * `AppCompatDelegate.setApplicationLocales`，前台 Activity 会被自动重建，
      * 因此这里不需要任何额外的回调或重启提示。
      */
-    fun setLanguage(tag: String?) = update { settings.setLanguage(tag) }
+    fun setLanguage(tag: String) = update { settings.setLanguage(tag) }
 
     private fun update(block: suspend () -> Unit) {
         viewModelScope.launch { block() }
@@ -190,7 +190,7 @@ fun SettingsScreen(
                                             if (minutes == 0) {
                                                 stringResource(R.string.settings_autolock_immediately)
                                             } else {
-                                                "$minutes 分钟"
+                                                stringResource(R.string.settings_autolock_minutes_short, minutes)
                                             },
                                         )
                                     },
@@ -219,17 +219,17 @@ fun SettingsScreen(
                                 stringResource(R.string.settings_language_en),
                             ),
                             selected = when (state.language) {
-                                null -> 0
-                                "zh-CN" -> 1
-                                "en" -> 2
-                                else -> 0
+                                SettingsRepository.LANGUAGE_SYSTEM -> 0
+                                SettingsRepository.LANGUAGE_ZH -> 1
+                                SettingsRepository.LANGUAGE_EN -> 2
+                                else -> 2 // 未知值按默认英文处理
                             },
                             onSelect = { index ->
                                 viewModel.setLanguage(
                                     when (index) {
-                                        1 -> "zh-CN"
-                                        2 -> "en"
-                                        else -> null
+                                        0 -> SettingsRepository.LANGUAGE_SYSTEM
+                                        1 -> SettingsRepository.LANGUAGE_ZH
+                                        else -> SettingsRepository.LANGUAGE_EN
                                     },
                                 )
                             },

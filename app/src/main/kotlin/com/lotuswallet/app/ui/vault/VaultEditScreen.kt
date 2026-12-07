@@ -1,5 +1,6 @@
 package com.lotuswallet.app.ui.vault
 
+import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +58,7 @@ import com.lotuswallet.core.designsystem.component.LotusDropdownField
 import com.lotuswallet.core.designsystem.component.ReadableContent
 import com.lotuswallet.core.designsystem.theme.LotusTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -74,6 +76,7 @@ import javax.inject.Inject
 @HiltViewModel
 class VaultEditViewModel @Inject constructor(
     private val repository: VaultRepository,
+    @ApplicationContext private val context: Context,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -172,7 +175,11 @@ class VaultEditViewModel @Inject constructor(
 
     fun applyTemplate(type: VaultItemType = _state.value.type) {
         val drafted = VaultTemplates.fieldsFor(type).map { spec ->
-            VaultRepository.DraftField(label = spec.label, type = spec.type, sensitive = spec.sensitive)
+            VaultRepository.DraftField(
+                label = context.getString(spec.labelRes),
+                type = spec.type,
+                sensitive = spec.sensitive,
+            )
         }
         _state.value = _state.value.copy(fields = drafted)
     }

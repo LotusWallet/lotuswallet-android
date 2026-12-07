@@ -29,7 +29,9 @@ class SettingsRepository(private val context: Context) {
             themeMode = prefs[KEY_THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() }
                 ?: ThemeMode.SYSTEM,
             dynamicColor = prefs[KEY_DYNAMIC_COLOR] ?: false,
-            language = prefs[KEY_LANGUAGE],
+            // 默认英文。老版本这里可能是 null 或已存的 "zh-CN"：
+            // null = 从未选过 → 按新约定给英文；"zh-CN" = 老用户的选择，保留。
+            language = prefs[KEY_LANGUAGE] ?: "en",
             fiatCurrency = prefs[KEY_FIAT] ?: "CNY",
             hideBalances = prefs[KEY_HIDE_BALANCES] ?: false,
             screenshotProtection = prefs[KEY_SCREENSHOT_PROTECT] ?: true,
@@ -47,8 +49,12 @@ class SettingsRepository(private val context: Context) {
 
     suspend fun setDynamicColor(enabled: Boolean) = edit { it[KEY_DYNAMIC_COLOR] = enabled }
 
-    suspend fun setLanguage(tag: String?) = edit { prefs ->
-        if (tag == null) prefs.remove(KEY_LANGUAGE) else prefs[KEY_LANGUAGE] = tag
+    /**
+     * 设置界面语言。传 [LANGUAGE_SYSTEM] 表示跟随系统（不写 key，回落到默认行为）。
+     * 其余值（"zh-CN" / "en"）原样落盘，冷启动时由 Application 读回。
+     */
+    suspend fun setLanguage(tag: String) = edit { prefs ->
+        if (tag == LANGUAGE_SYSTEM) prefs.remove(KEY_LANGUAGE) else prefs[KEY_LANGUAGE] = tag
     }
 
     suspend fun setFiatCurrency(code: String) = edit { it[KEY_FIAT] = code }
@@ -145,7 +151,12 @@ class SettingsRepository(private val context: Context) {
         context.settingsStore.edit(block)
     }
 
-    private companion object {
+    companion object {
+        /** 跟随系统的哨兵值（不写 key）。 */
+        const val LANGUAGE_SYSTEM = "system"
+        const val LANGUAGE_EN = "en"
+        const val LANGUAGE_ZH = "zh-CN"
+
         val KEY_THEME = stringPreferencesKey("theme_mode")
         val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
         val KEY_LANGUAGE = stringPreferencesKey("language")
